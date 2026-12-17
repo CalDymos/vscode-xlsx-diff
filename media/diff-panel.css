@@ -1,0 +1,1322 @@
+:root {
+  --diff-row-height: 27px;
+  --diff-row-header-width: 56px;
+  --diff-column-width: 120px;
+  --diff-divider-width: 2px;
+  --diff-viewport-scrollbar-width: 0px;
+  --diff-header-bg: var(
+    --vscode-sideBarSectionHeader-background,
+    color-mix(in srgb, var(--vscode-editor-background) 88%, white 12%)
+  );
+  --diff-toolbar-bg: var(
+    --vscode-editorGroupHeader-tabsBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 94%, white 6%)
+  );
+  --diff-header-border: color-mix(
+    in srgb,
+    var(--vscode-panel-border) 72%,
+    transparent
+  );
+  --diff-subtle-text: var(--vscode-descriptionForeground);
+  --diff-modified-bg: color-mix(
+    in srgb,
+    var(--vscode-inputValidation-warningBackground) 28%,
+    transparent
+  );
+  --diff-added-bg: color-mix(
+    in srgb,
+    var(--vscode-inputValidation-infoBackground) 24%,
+    transparent
+  );
+  --diff-removed-bg: color-mix(
+    in srgb,
+    var(--vscode-inputValidation-errorBackground) 20%,
+    transparent
+  );
+  --diff-ghost-bg: color-mix(
+    in srgb,
+    var(--vscode-editor-background) 85%,
+    var(--vscode-panel-border) 15%
+  );
+  --diff-peer-bg: color-mix(
+    in srgb,
+    var(--vscode-list-inactiveSelectionBackground) 48%,
+    transparent
+  );
+  --diff-active-outline: var(--vscode-focusBorder);
+  --diff-current-outline: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 66%,
+    var(--vscode-editorWarning-foreground) 34%
+  );
+  --diff-button-bg: color-mix(
+    in srgb,
+    var(--vscode-button-secondaryBackground) 90%,
+    transparent
+  );
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.diff-shell,
+.diff-loading,
+.diff-errorState,
+.diff-emptyState {
+  height: 100%;
+  width: 100%;
+}
+
+.diff-loading,
+.diff-errorState,
+.diff-emptyState {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.diff-errorState,
+.diff-emptyState {
+  gap: 12px;
+}
+
+.diff-errorState__message,
+.diff-emptyState__message {
+  color: var(--diff-subtle-text);
+  text-align: center;
+}
+
+.diff-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.diff-toolbarBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--diff-toolbar-bg);
+  border-bottom: 1px solid var(--diff-header-border);
+}
+
+.diff-toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.diff-toolbarGroup--actions {
+  justify-content: flex-end;
+}
+
+.diff-debugStats {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 420px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid
+    var(--vscode-inputValidation-infoBorder, var(--diff-header-border));
+  border-radius: 4px;
+  background: color-mix(
+    in srgb,
+    var(--vscode-inputValidation-infoBackground) 28%,
+    transparent
+  );
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+  line-height: 18px;
+  outline: none;
+}
+
+.diff-debugStats:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+.diff-debugStats__icon {
+  flex: 0 0 auto;
+  color: var(--vscode-charts-blue, var(--vscode-focusBorder));
+}
+
+.diff-debugStats__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-debugStats__popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: none;
+  min-width: 320px;
+  max-width: min(520px, 80vw);
+  padding: 8px 10px;
+  border: 1px solid var(--vscode-panel-border, var(--diff-header-border));
+  border-radius: 6px;
+  background: var(
+    --vscode-editorHoverWidget-background,
+    var(--vscode-editor-background)
+  );
+  color: var(
+    --vscode-editorHoverWidget-foreground,
+    var(--vscode-editor-foreground)
+  );
+  box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+  white-space: nowrap;
+}
+
+.diff-debugStats:hover .diff-debugStats__popover,
+.diff-debugStats:focus .diff-debugStats__popover,
+.diff-debugStats:focus-within .diff-debugStats__popover {
+  display: block;
+}
+
+.diff-debugStats__line + .diff-debugStats__line {
+  margin-top: 3px;
+}
+
+.diff-separator {
+  margin: 0 6px;
+}
+
+.diff-chipGroup,
+.diff-actionGroup,
+.diff-statusBar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.diff-button,
+.diff-chip,
+.diff-cell {
+  border: 1px solid var(--vscode-button-border, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.diff-button,
+.diff-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 18px;
+  background: var(
+    --vscode-button-secondaryBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 90%, white 10%)
+  );
+  color: var(--vscode-button-secondaryForeground);
+}
+
+.diff-controlIcon {
+  font-size: 16px;
+  opacity: 1;
+}
+
+.diff-controlIcon--flip {
+  transform: scaleX(-1);
+}
+
+.diff-controlIcon--spin {
+  animation: diff-control-icon-spin 1s linear infinite;
+}
+
+.diff-button:hover,
+.diff-chip:hover {
+  background: var(
+    --vscode-button-secondaryHoverBackground,
+    var(--vscode-list-hoverBackground)
+  );
+}
+
+.diff-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.diff-button--loading:disabled {
+  opacity: 1;
+}
+
+.diff-button--icon {
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  padding: 0;
+}
+
+.diff-button--active,
+.diff-chip--active {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border-color: var(--vscode-button-border, transparent);
+}
+
+.diff-button--active:hover {
+  background: var(
+    --vscode-button-hoverBackground,
+    var(--vscode-button-background)
+  );
+}
+
+@keyframes diff-control-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.diff-sheetTabs {
+  padding: 8px 12px 0;
+  border-top: 1px solid var(--vscode-panel-border, var(--diff-header-border));
+  border-bottom: 1px solid var(--vscode-tab-border, var(--vscode-panel-border));
+  overflow: visible;
+  background: var(
+    --vscode-editorGroupHeader-tabsBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 96%, white 4%)
+  );
+}
+
+.diff-sheetTabs__viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.diff-sheetTabs__content {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.diff-sheetTabs__list {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.diff-sheetTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 16px 7px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0;
+  cursor: pointer;
+  flex: 0 0 auto;
+  background: var(
+    --vscode-tab-inactiveBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 95%, white 5%)
+  );
+  color: var(
+    --vscode-tab-inactiveForeground,
+    var(--vscode-descriptionForeground)
+  );
+  position: relative;
+  top: 1px;
+  white-space: nowrap;
+}
+
+.diff-sheetTabs__list .diff-sheetTab {
+  max-width: 160px;
+}
+
+.diff-sheetTab:hover {
+  background: var(
+    --vscode-tab-hoverBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 91%, white 9%)
+  );
+}
+
+.diff-sheetTab--active {
+  background: var(
+    --vscode-tab-activeBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 99%, white 1%)
+  );
+  color: var(--vscode-tab-activeForeground, var(--vscode-editor-foreground));
+  border-color: var(--vscode-tab-border, var(--diff-header-border));
+  font-weight: 600;
+  box-shadow: inset 0 2px 0
+    var(--vscode-tab-activeBorderTop, var(--vscode-focusBorder));
+}
+
+.diff-sheetTab--pending {
+  font-weight: 600;
+}
+
+.diff-sheetTab__marker {
+  margin-right: 2px;
+}
+
+.diff-sheetTab__icon {
+  font-size: 13px;
+}
+
+.diff-sheetTab__label {
+  display: inline-block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-sheetTabs__overflow {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.diff-sheetTab--overflowTrigger {
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  top: 0;
+  align-self: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(
+    --vscode-descriptionForeground,
+    var(--vscode-tab-inactiveForeground)
+  );
+}
+
+.diff-sheetTab--overflowTrigger:hover {
+  background: var(
+    --vscode-toolbar-hoverBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 88%, white 12%)
+  );
+}
+
+.diff-sheetTab--overflowTrigger:active,
+.diff-sheetTab--overflowActive {
+  background: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 18%,
+    transparent 82%
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 30%,
+    transparent 70%
+  );
+  color: var(--vscode-editor-foreground);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.diff-sheetTab--overflowActive:hover {
+  background: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 24%,
+    transparent 76%
+  );
+}
+
+.diff-sheetTabs__overflowCount {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 18%,
+    transparent 82%
+  );
+  color: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.diff-sheetTab--overflowActive .diff-sheetTabs__overflowCount {
+  background: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 28%,
+    transparent 72%
+  );
+}
+
+.diff-sheetTabs__overflowMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  z-index: 20;
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 24px));
+  max-height: min(320px, calc(100vh - 120px));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border));
+  border-radius: 8px;
+  background: var(
+    --vscode-menu-background,
+    color-mix(in srgb, var(--vscode-editor-background) 94%, white 6%)
+  );
+  box-shadow: 0 10px 24px color-mix(in srgb, black 28%, transparent 72%);
+}
+
+.diff-sheetTabs__overflowItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vscode-menu-foreground, var(--vscode-editor-foreground));
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.diff-sheetTabs__overflowItem:hover {
+  background: var(
+    --vscode-menu-selectionBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 86%, white 14%)
+  );
+  color: var(
+    --vscode-menu-selectionForeground,
+    var(--vscode-editor-foreground)
+  );
+}
+
+.diff-sheetTabs__overflowLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-contextMenu {
+  position: fixed;
+  z-index: 50;
+  min-width: 180px;
+  max-width: min(280px, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border));
+  border-radius: 6px;
+  background: var(
+    --vscode-menu-background,
+    color-mix(in srgb, var(--vscode-editor-background) 94%, white 6%)
+  );
+  color: var(--vscode-menu-foreground, var(--vscode-editor-foreground));
+  box-shadow: 0 10px 24px color-mix(in srgb, black 28%, transparent 72%);
+}
+
+.diff-contextMenu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.diff-contextMenu__item:hover,
+.diff-contextMenu__item:focus-visible {
+  outline: none;
+  background: var(
+    --vscode-menu-selectionBackground,
+    color-mix(in srgb, var(--vscode-editor-background) 86%, white 14%)
+  );
+  color: var(
+    --vscode-menu-selectionForeground,
+    var(--vscode-editor-foreground)
+  );
+}
+
+.diff-cellTooltip {
+  position: fixed;
+  z-index: 45;
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: 1px solid
+    var(--vscode-editorHoverWidget-border, var(--vscode-panel-border));
+  border-radius: 6px;
+  background: var(
+    --vscode-editorHoverWidget-background,
+    color-mix(in srgb, var(--vscode-editor-background) 94%, black 6%)
+  );
+  box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+  color: var(
+    --vscode-editorHoverWidget-foreground,
+    var(--vscode-editor-foreground)
+  );
+  pointer-events: none;
+}
+
+.diff-cellTooltip__line {
+  font-family: var(--vscode-editor-font-family, var(--vscode-font-family));
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff-cellTooltip__line--summary {
+  margin-bottom: 2px;
+  color: var(--vscode-editorInfo-foreground, #3794ff);
+  font-weight: 700;
+}
+
+.diff-sheetTabs__measure {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.diff-sheetTabs__measureTab {
+  flex: 0 0 auto;
+  max-width: 160px;
+  min-width: 0;
+}
+
+.diff-gridSection {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.diff-comparisonViewport {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.diff-comparisonViewport__content {
+  flex: 1 1 auto;
+  width: max(100%, var(--diff-comparison-min-width));
+  min-width: var(--diff-comparison-min-width);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.diff-bottomDock {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.diff-comparisonViewport__content > .diff-emptyState {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.diff-paneMetaRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--diff-divider-width) minmax(0, 1fr);
+  border-bottom: 1px solid var(--vscode-panel-border);
+  background: transparent;
+}
+
+.diff-paneMeta {
+  min-width: 0;
+  padding: 12px;
+}
+
+.diff-paneMeta__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.diff-paneMeta__nameText {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.diff-paneMeta__lock {
+  flex: 0 0 auto;
+  font-size: 14px;
+  color: var(--diff-subtle-text);
+}
+
+.diff-paneMeta__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.diff-paneMeta__path,
+.diff-paneMeta__facts {
+  color: var(--diff-subtle-text);
+  font-size: 12px;
+}
+
+.diff-paneMeta__path {
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff-paneMeta__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  line-height: 1.4;
+}
+
+.diff-gridShell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.diff-gridHeaderRow,
+.diff-selectionPreviewRow,
+.diff-gridScrollbarRow,
+.diff-pairRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--diff-divider-width) minmax(0, 1fr);
+}
+
+.diff-paneMetaRow,
+.diff-gridHeaderRow,
+.diff-gridScrollbarRow,
+.diff-selectionPreviewRow {
+  padding-inline-end: var(--diff-viewport-scrollbar-width);
+}
+
+.diff-pane {
+  min-width: 0;
+}
+
+.diff-divider {
+  background: var(--vscode-panel-border);
+}
+
+.diff-paneHeader,
+.diff-sideRow {
+  display: grid;
+  grid-template-columns: var(--diff-row-header-width) minmax(0, 1fr);
+}
+
+.diff-paneHeader {
+  background: var(--diff-header-bg);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.diff-indexCell,
+.diff-headerCell {
+  height: var(--diff-row-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-right: 1px solid var(--vscode-panel-border);
+  background: var(--diff-header-bg);
+  user-select: none;
+}
+
+.diff-indexCell {
+  height: var(--diff-row-height);
+  justify-content: flex-end;
+  padding: 4px 7px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  color: var(--diff-subtle-text);
+}
+
+.diff-indexCell--header {
+  height: var(--diff-header-height, var(--diff-row-height));
+}
+
+.diff-headerCell {
+  height: var(--diff-header-height, var(--diff-row-height));
+  padding: 4px 7px;
+}
+
+.diff-headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  line-height: 18px;
+}
+
+.diff-headerDescription {
+  color: var(--vscode-descriptionForeground, #8b949e);
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff-indexLabel,
+.diff-headerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  overflow: hidden;
+}
+
+.diff-indexLabel {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.diff-headerLabel {
+  align-items: flex-start;
+  max-width: calc(var(--diff-column-width) - 14px);
+}
+
+.diff-headerLabel > .diff-diffMarker {
+  /* Center the 9px marker in the 18px column-letter line. */
+  margin-top: 4.5px;
+}
+
+.diff-indexCell--selected {
+  background: color-mix(
+    in srgb,
+    var(--vscode-editorInfo-foreground, #3794ff) 8%,
+    var(--vscode-editor-background) 92%
+  );
+  color: var(--vscode-editor-foreground);
+  font-weight: 600;
+}
+
+.diff-indexCell[data-role="diff-row-header"] {
+  cursor: pointer;
+}
+
+.diff-indexCell--rowRangeSelected {
+  background: color-mix(
+    in srgb,
+    var(--vscode-editorInfo-foreground, #3794ff) 14%,
+    var(--vscode-editor-background) 86%
+  );
+  box-shadow: inset 3px 0 0 var(--vscode-editorInfo-foreground, #3794ff);
+}
+
+.diff-headerCell--active {
+  background: color-mix(
+    in srgb,
+    var(--vscode-editorInfo-foreground, #3794ff) 10%,
+    var(--vscode-editor-background) 90%
+  );
+  color: var(--vscode-editor-foreground);
+  font-weight: 600;
+}
+
+.diff-indexCell--modified,
+.diff-indexCell--removed,
+.diff-headerCell--modified,
+.diff-headerCell--removed {
+  color: var(--vscode-editorError-foreground, #f14c4c);
+  font-weight: 600;
+}
+
+.diff-indexCell--added,
+.diff-headerCell--added {
+  color: var(--vscode-gitDecoration-addedResourceForeground, #2ea043);
+  font-weight: 600;
+}
+
+.diff-indexCell--pending,
+.diff-headerCell--pending {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  font-weight: 600;
+}
+
+.diff-diffMarker {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  background: var(--vscode-editorError-foreground, #f14c4c);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, currentColor 60%, transparent 40%);
+}
+
+.diff-diffMarker--added {
+  background: var(--vscode-gitDecoration-addedResourceForeground, #2ea043);
+}
+
+.diff-diffMarker--modified,
+.diff-diffMarker--removed {
+  background: var(--vscode-editorError-foreground, #f14c4c);
+}
+
+.diff-diffMarker--pending {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  background: var(--vscode-editorWarning-foreground, #cca700);
+}
+
+.diff-columnsViewport,
+.diff-rowCellsViewport {
+  overflow: hidden;
+}
+
+.diff-columnsTrack,
+.diff-rowCellsTrack {
+  display: flex;
+  will-change: transform;
+}
+
+.diff-columnSpacer {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.diff-headerCell,
+.diff-cell {
+  width: var(--diff-column-width);
+  flex: 0 0 var(--diff-column-width);
+}
+
+.diff-cell {
+  height: var(--diff-row-height);
+  padding: 3px 7px;
+  display: inline-flex;
+  align-items: flex-start;
+  text-align: left;
+  border-right: 1px solid var(--vscode-panel-border);
+  border-bottom: 1px solid var(--vscode-panel-border);
+  cursor: pointer;
+  position: relative;
+  background: var(--vscode-editor-background);
+}
+
+.diff-cell__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.diff-cell--overflow-spill {
+  overflow: visible;
+  z-index: 1;
+}
+
+.diff-cell--overflow-spill .diff-cell__text {
+  flex: 0 0 auto;
+  width: var(--diff-cell-display-max-width);
+  max-width: var(--diff-cell-display-max-width);
+  overflow: visible;
+}
+
+.diff-cell--modified {
+  background: color-mix(
+    in srgb,
+    #f14c4c 24%,
+    var(--vscode-editor-background) 76%
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #f14c4c 82%, transparent 18%);
+}
+
+.diff-cell--added {
+  background: color-mix(
+    in srgb,
+    #2ea043 24%,
+    var(--vscode-editor-background) 76%
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #2ea043 82%, transparent 18%);
+}
+
+.diff-cell--removed {
+  background: color-mix(
+    in srgb,
+    #f14c4c 18%,
+    var(--vscode-editor-background) 82%
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #f14c4c 72%, transparent 28%);
+}
+
+.diff-cell--ghost {
+  color: var(--vscode-descriptionForeground);
+  background: color-mix(in srgb, var(--vscode-editor-background) 92%, white 8%);
+}
+
+.diff-cell--active {
+  z-index: 1;
+}
+
+.diff-cell--active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--vscode-focusBorder);
+  pointer-events: none;
+}
+
+.diff-cell--peer-selected {
+  z-index: 1;
+}
+
+.diff-cell--peer-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--vscode-focusBorder) 78%, white 22%);
+  background: color-mix(
+    in srgb,
+    var(--vscode-focusBorder) 16%,
+    transparent 84%
+  );
+  pointer-events: none;
+}
+
+.diff-cell--pending {
+  box-shadow: inset 0 0 0 2px var(--vscode-editorWarning-foreground, #cca700);
+  z-index: 1;
+}
+
+.diff-cell--editing {
+  padding: 0;
+  z-index: 5;
+}
+
+.diff-cell--editing::after {
+  display: none;
+}
+
+.diff-cell__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 7px;
+  border: 2px solid var(--vscode-focusBorder);
+  outline: none;
+  background: var(--vscode-input-background, var(--vscode-editor-background));
+  color: var(--vscode-input-foreground, var(--vscode-editor-foreground));
+  font: inherit;
+  line-height: inherit;
+  user-select: text;
+}
+
+.diff-scrollbarRow {
+  display: grid;
+  grid-template-columns: var(--diff-row-header-width) minmax(0, 1fr);
+  background: transparent;
+}
+
+.diff-gridScrollbarRow {
+  pointer-events: none;
+}
+
+.diff-gridScrollbarRow--overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+}
+
+.diff-gridScrollbarRow--docked {
+  position: relative;
+  z-index: 1;
+}
+
+.diff-scrollbarRow--inactive {
+  visibility: hidden;
+}
+
+.diff-scrollbarSpacer {
+  border: 0;
+}
+
+.diff-scrollbar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 12px;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.diff-scrollbar--inactive {
+  overflow: hidden;
+}
+
+.diff-scrollbar::-webkit-scrollbar {
+  height: 10px;
+}
+
+.diff-gridViewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.diff-gridLockedViewport {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.diff-gridLockedViewportInner {
+  position: relative;
+}
+
+.diff-gridShell[data-layout-mode="locked-only"] .diff-gridViewport {
+  overflow: hidden;
+}
+
+.diff-gridViewportInner {
+  position: relative;
+  min-height: 100%;
+}
+
+.diff-gridBackdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--diff-divider-width) minmax(0, 1fr);
+  pointer-events: none;
+}
+
+.diff-gridBackdrop__divider {
+  background: var(--vscode-panel-border);
+}
+
+.diff-visibleRows {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.diff-pairRow {
+  min-height: var(--diff-row-height);
+}
+
+.diff-selectionPreviewRow {
+  flex: 0 0 auto;
+  margin-top: auto;
+  border-top: 1px solid var(--vscode-panel-border);
+  background: color-mix(
+    in srgb,
+    var(
+        --vscode-editorGroupHeader-tabsBackground,
+        var(--vscode-editor-background)
+      )
+      42%,
+    var(--vscode-editor-background) 58%
+  );
+}
+
+.diff-selectionPreviewRow--expanded {
+  min-height: clamp(148px, 25vh, 280px);
+}
+
+.diff-selectionPreviewPane {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: calc(1.35em * 2 + 12px);
+  padding: 6px 12px;
+  background: color-mix(
+    in srgb,
+    var(
+        --vscode-editorGroupHeader-tabsBackground,
+        var(--vscode-editor-background)
+      )
+      42%,
+    var(--vscode-editor-background) 58%
+  );
+}
+
+.diff-selectionPreviewPane--active {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--vscode-focusBorder) 45%, transparent 55%);
+}
+
+.diff-selectionPreviewPane--expanded {
+  align-items: flex-end;
+  min-height: clamp(148px, 25vh, 280px);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.diff-selectionPreviewPane__value {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: block;
+  max-height: calc(1.35em * 2);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.diff-selectionPreviewPane__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: flex-start;
+}
+
+.diff-selectionPreviewPane--expanded .diff-selectionPreviewPane__actions {
+  align-self: flex-end;
+}
+
+.diff-selectionPreviewPane--expanded .diff-selectionPreviewPane__value {
+  max-height: clamp(132px, calc(25vh - 20px), 264px);
+}
+
+.diff-selectionPreviewPane__action {
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--diff-subtle-text);
+}
+
+.diff-selectionPreviewPane__action:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--vscode-editor-foreground);
+}
+
+.diff-selectionPreviewPane__action:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--vscode-focusBorder);
+}
+
+.diff-selectionPreviewPane__action .codicon {
+  font-size: 16px;
+}
+
+.diff-selectionValue__diff {
+  color: var(--vscode-editorError-foreground, #f14c4c);
+  font-weight: 700;
+}
+
+.diff-selectionValue__empty {
+  color: var(--diff-subtle-text);
+  font-style: italic;
+}
+
+.diff-statusBar {
+  min-height: 26px;
+  gap: 6px 10px;
+  padding: 6px 12px 8px;
+  color: var(--diff-subtle-text);
+  background: var(--vscode-editor-background);
+  font-size: 12px;
+}
+
+.diff-statusBar span {
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .diff-toolbarBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .diff-toolbarGroup--actions {
+    justify-content: flex-start;
+  }
+}

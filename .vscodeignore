@@ -1,0 +1,11 @@
+.git/**
+.gitignore
+.vscode/**
+.vscodeignore
+node_modules/**
+package-lock.json
+legacy-build/**
+scripts/check.mjs
+ENTWICKLUNG.md
+*.vsix
+**/*.map

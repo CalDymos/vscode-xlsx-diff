@@ -1,0 +1,216 @@
+:root {
+  color-scheme: light dark;
+  --merge-bg: var(--vscode-editor-background);
+  --merge-fg: var(--vscode-editor-foreground);
+  --merge-subtle: var(--vscode-descriptionForeground, rgba(128, 128, 128, 0.9));
+  --merge-border: var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  --merge-card-bg: color-mix(
+    in srgb,
+    var(--vscode-editorWidget-background, var(--merge-bg)) 92%,
+    transparent
+  );
+  --merge-toolbar-bg: color-mix(
+    in srgb,
+    var(--vscode-sideBar-background, var(--merge-bg)) 88%,
+    transparent
+  );
+  --merge-ready: var(--vscode-gitDecoration-addedResourceForeground, #2ea043);
+  --merge-error: var(--vscode-errorForeground, #f85149);
+  --merge-button-bg: var(
+    --vscode-button-secondaryBackground,
+    rgba(128, 128, 128, 0.2)
+  );
+  --merge-button-fg: var(--vscode-button-secondaryForeground, var(--merge-fg));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top left,
+    color-mix(in srgb, var(--merge-toolbar-bg) 96%, transparent),
+    var(--merge-bg) 55%
+  );
+  color: var(--merge-fg);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.merge-shell {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.merge-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--merge-border);
+  border-radius: 18px;
+  background: var(--merge-toolbar-bg);
+  backdrop-filter: blur(10px);
+}
+
+.merge-toolbar__title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.merge-toolbar__subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 8px;
+  color: var(--merge-subtle);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.merge-button {
+  border: 1px solid var(--merge-border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--merge-button-bg);
+  color: var(--merge-button-fg);
+  cursor: pointer;
+}
+
+.merge-button:hover {
+  filter: brightness(1.05);
+}
+
+.merge-state {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--merge-border);
+  background: var(--merge-card-bg);
+}
+
+.merge-state--error {
+  color: var(--merge-error);
+}
+
+.merge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.merge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 260px;
+  padding: 18px;
+  border: 1px solid var(--merge-border);
+  border-radius: 18px;
+  background: var(--merge-card-bg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+.merge-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.merge-card__title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--merge-subtle);
+}
+
+.merge-card__filename {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.merge-card__path,
+.merge-card__message,
+.merge-card__empty {
+  color: var(--merge-subtle);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.merge-card__message {
+  color: var(--merge-error);
+}
+
+.merge-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.merge-badge--ready {
+  color: var(--merge-ready);
+}
+
+.merge-badge--error {
+  color: var(--merge-error);
+}
+
+.merge-card__facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.merge-card__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 92px) minmax(0, 1fr);
+  gap: 12px;
+  font-size: 13px;
+}
+
+.merge-card__fact dt {
+  color: var(--merge-subtle);
+}
+
+.merge-card__fact dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .merge-shell {
+    padding: 14px;
+  }
+
+  .merge-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

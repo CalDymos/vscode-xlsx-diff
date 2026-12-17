@@ -1,0 +1,327 @@
+{
+  "name": "xlsx-diff",
+  "publisher": "codetypess",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "icon": "media/icon.png",
+  "version": "1.8.2",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "codetypess",
+    "email": "codetypess@gmail.com",
+    "url": "https://github.com/codetypess"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "xlsx",
+    "excel",
+    "spreadsheet",
+    "diff",
+    "compare",
+    "git",
+    "svn",
+    "subversion",
+    "scm",
+    "csv"
+  ],
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri",
+    "onFileSystem:git",
+    "onFileSystem:svn",
+    "onFileSystem:svn-tree",
+    "onFileSystem:xlsx-diff-table"
+  ],
+  "main": "./dist/extension.cjs",
+  "bin": {
+    "xlsx-difftool": "./scripts/xlsx-difftool.mjs",
+    "xlsx-svn-diffwrap": "./scripts/xlsx-svn-diffwrap.mjs"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "XLSX Diff reads workbook contents and can write local workbook files when cell editing is used."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "XLSX Diff currently requires local file-system access to compare and edit workbook files."
+    }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "xlsx-diff.diffEditorPanel",
+        "displayName": "%customEditor.diff.displayName%",
+        "selector": [
+          {
+            "filenamePattern": "*.xlsx"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "xlsx-diff.editorPanel",
+        "displayName": "%customEditor.xlsx.displayName%",
+        "selector": [
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.[cC][sS][vV]"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "xlsx-diff.yamlTableEntry",
+        "displayName": "%customEditor.yamlTable.displayName%",
+        "selector": [
+          {
+            "filenamePattern": "*_struct.yaml"
+          },
+          {
+            "filenamePattern": "*_data.yaml"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "xlsx-diff.yamlTable",
+        "displayName": "%customEditor.yamlTable.displayName%",
+        "selector": [
+          {
+            "filenamePattern": "*.yaml-table"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "xlsx-diff.compareTwoFiles",
+        "title": "%command.compareTwoFiles.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.openEditor",
+        "title": "%command.openEditor.title%",
+        "shortTitle": "%command.openEditor.shortTitle%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.compareActiveWith",
+        "title": "%command.compareActiveWith.title%",
+        "shortTitle": "%command.compareActiveWith.shortTitle%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.openMerge",
+        "title": "%command.openMerge.title%",
+        "shortTitle": "%command.openMerge.shortTitle%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.openYamlTable",
+        "title": "%command.openYamlTable.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.compareYamlTables",
+        "title": "%command.compareYamlTables.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "xlsx-diff.openYamlTableData",
+        "title": "%command.openYamlTableData.title%",
+        "category": "%command.category%",
+        "icon": "$(table)"
+      },
+      {
+        "command": "xlsx-diff.openYamlTableStruct",
+        "title": "%command.openYamlTableStruct.title%",
+        "category": "%command.category%",
+        "icon": "$(symbol-structure)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "xlsx-diff.openEditor",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|csv)$/i",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.compareActiveWith",
+          "when": "resourceScheme == file && resourceExtname == .xlsx",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.compareTwoFiles",
+          "when": "resourceScheme == file && resourceExtname == .xlsx",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.openYamlTable",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/",
+          "group": "navigation@12"
+        },
+        {
+          "command": "xlsx-diff.compareYamlTables",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/ || resourceScheme == xlsx-diff-table",
+          "group": "navigation@13"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "xlsx-diff.openEditor",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|csv)$/i",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.compareActiveWith",
+          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.openMerge",
+          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "group": "navigation@11"
+        },
+        {
+          "command": "xlsx-diff.openYamlTable",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/",
+          "group": "navigation@12"
+        },
+        {
+          "command": "xlsx-diff.compareYamlTables",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/ || resourceScheme == xlsx-diff-table",
+          "group": "navigation@13"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "xlsx-diff.openYamlTableData",
+          "when": "resourceScheme == xlsx-diff-table",
+          "group": "navigation@20"
+        },
+        {
+          "command": "xlsx-diff.openYamlTableStruct",
+          "when": "resourceScheme == xlsx-diff-table",
+          "group": "navigation@21"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "xlsx-diff.compareActiveWith",
+          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "group": "navigation@10"
+        },
+        {
+          "command": "xlsx-diff.openMerge",
+          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "group": "navigation@11"
+        },
+        {
+          "command": "xlsx-diff.openYamlTable",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/",
+          "group": "navigation@12"
+        },
+        {
+          "command": "xlsx-diff.compareYamlTables",
+          "when": "resourceFilename =~ /_(struct|data)\\.yaml$/ || resourceScheme == xlsx-diff-table",
+          "group": "navigation@13"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "xlsx-diff.displayLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "zh-CN"
+          ],
+          "default": "auto",
+          "markdownDescription": "%configuration.displayLanguage.description%",
+          "enumDescriptions": [
+            "%configuration.displayLanguage.auto%",
+            "%configuration.displayLanguage.en%",
+            "%configuration.displayLanguage.zhCn%"
+          ]
+        },
+        "xlsx-diff.compareFormula": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%configuration.compareFormula.description%"
+        },
+        "xlsx-diff.yamlTables.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%configuration.yamlTables.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "format": "prettier --write media scripts src",
+    "generate:test-fixtures": "node --import tsx scripts/generate-test-fixtures.mts",
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && npm-run-all build:extension build:webview",
+    "watch": "npm-run-all -p watch:tsc watch:esbuild watch:webview watch:tsc-webview",
+    "watch:esbuild": "node --import tsx scripts/esbuild.mts --watch",
+    "watch:webview": "node --import tsx scripts/vite-webview.mts --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "watch:tsc-webview": "tsc --noEmit --watch --project tsconfig.webview.json",
+    "package": "npm run check-types && npm run lint && npm-run-all package:extension package:webview",
+    "build:extension": "node --import tsx scripts/esbuild.mts",
+    "build:webview": "node --import tsx scripts/vite-webview.mts",
+    "package:extension": "node --import tsx scripts/esbuild.mts --production",
+    "package:webview": "node --import tsx scripts/vite-webview.mts --production",
+    "compile-tests": "node -e \"require('fs').rmSync('out', { recursive: true, force: true })\" && node --import tsx scripts/esbuild-tests.mts",
+    "watch-tests": "node --import tsx scripts/esbuild-tests.mts --watch",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "npm-run-all check-types:*",
+    "check-types:src": "tsc --noEmit -p tsconfig.json",
+    "check-types:webview": "tsc --noEmit -p tsconfig.webview.json",
+    "check-types:tools": "tsc --noEmit -p tsconfig.scripts.json",
+    "lint": "eslint src scripts",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/jsdom": "21.1.7",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "1.105.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "jsdom": "^26.1.0",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.8.3",
+    "solid-js": "^1.9.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vite": "^7.1.10",
+    "vite-plugin-solid": "^2.11.8",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "fastxlsx": "^1.8.0",
+    "yaml": "2.8.2"
+  }
+}
