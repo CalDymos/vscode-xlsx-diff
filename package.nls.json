@@ -1,6 +1,6 @@
 {
-  "extension.displayName": "XLSX Diff",
-  "extension.description": "Compare XLSX / XLTX files and edit XLSX / XLTX / CSV tables in VS Code",
+"extension.displayName": "XLSX Diff (Unofficial Fork)",
+"extension.description": "Unofficial fork of XLSX Diff by codetypess, with extended XLTX and defined names support.",
   "configuration.title": "XLSX Diff",
   "configuration.displayLanguage.description": "Controls the display language used by XLSX Diff prompts and diff panels.",
   "configuration.displayLanguage.auto": "Follow the current VS Code display language.",

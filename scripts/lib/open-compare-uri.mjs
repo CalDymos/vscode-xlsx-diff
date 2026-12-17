@@ -5,7 +5,7 @@ function resolveExtensionId(extensionId) {
   return (
     extensionId ??
     process.env.VSCODE_XLSX_DIFF_EXTENSION_ID ??
-    "codetypess.xlsx-diff"
+    "CalDymos.xlsx-diff-fork"
   );
 }
 

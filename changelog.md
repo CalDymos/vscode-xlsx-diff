@@ -1,5 +1,11 @@
 # Changelog
 
+This changelog documents the independent development
+of the unofficial XLSX Diff fork.
+
+Versions starting with 1.9.0 are fork-specific releases
+and do not represent official releases by codetypess.
+
 All notable changes to this extension are documented in this file.
 
 Earlier releases were not maintained with a complete version-by-version changelog, so older history is summarized below.

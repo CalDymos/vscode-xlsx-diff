@@ -1,16 +1,17 @@
 {
-  "name": "xlsx-diff",
-  "publisher": "codetypess",
+  "name": "xlsx-diff-fork",
+  "publisher": "CalDymos",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "icon": "media/icon.png",
   "version": "1.10.0",
   "type": "module",
   "license": "MIT",
+  "repository": "https://github.com/CalDymos/vscode-xlsx-diff",
   "author": {
-    "name": "codetypess",
-    "email": "codetypess@gmail.com",
-    "url": "https://github.com/codetypess"
+    "name": "CalDymos",
+    "email": "byteRanger@gmx.de",
+    "url": "https://github.com/CalDymos"
   },
   "engines": {
     "vscode": "^1.105.0"

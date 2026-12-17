@@ -1,4 +1,13 @@
-# XLSX Diff
+# XLSX Diff – Unofficial Fork
+
+> This is an independently maintained, unofficial fork of
+> XLSX Diff by codetypess, based on version 1.8.2.
+>
+> This project is not affiliated with, maintained by,
+> or endorsed by codetypess.
+>
+> All subsequent versions and releases are maintained
+> independently.
 
 A VS Code extension for visually comparing and editing Excel workbooks (`.xlsx`) and templates (`.xltx`) — directly inside the editor, with Git / SVN / SCM integration. It also provides a single-file CSV editor and supports editing and comparing paired YAML tables.
 
@@ -316,3 +325,11 @@ MIT.
 - worksheet comments are editable in the single-file editor, but are not shown or compared in the diff panel yet
 - defined names are compared read-only; direct editing and merge actions in the Defined Names panel are not supported
 - the workbook diff uses a fast path when compatible and falls back to full snapshots for cases such as changed defined names; large or complex workbooks may require more loading time
+
+## Credits
+
+- Original project: XLSX Diff by codetypess
+- Upstream base version: 1.8.2
+- Fork maintainer: YOUR_NAME
+
+The original copyright and license notices are retained.
