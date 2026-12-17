@@ -12035,7 +12035,24 @@ var Ig = new TextDecoder(),
     readEntryText(t) {
       let n = this.entries.get(t);
       if (!n) throw new p(`Entry not found: ${t}`);
-      return Ig.decode(n);
+      const xml = Ig.decode(n);
+      // Normalize valid self-closing sheetData in the read view only.
+      // All indexes and writers can then keep using explicit closing tags.
+      if (
+        !/^\s*(?:(?:<\?[\s\S]*?\?>|<!--[\s\S]*?-->)\s*)*<worksheet(?=[\s>])/.test(
+          xml,
+        )
+      )
+        return xml;
+      const start = xml.indexOf("<sheetData");
+      if (start === -1) return xml;
+      const end = xml.indexOf(">", start);
+      if (
+        end === -1 ||
+        !/^<sheetData(?:\s[^<>]*?)?\/>$/.test(xml.slice(start, end + 1))
+      )
+        return xml;
+      return xml.slice(0, end - 1) + "></sheetData>" + xml.slice(end + 1);
     }
     invalidateEntryReadState(t) {
       this.readRevision += 1;
