@@ -21,6 +21,7 @@
   ],
   "keywords": [
     "xlsx",
+    "xltx",
     "excel",
     "spreadsheet",
     "diff",
@@ -66,6 +67,9 @@
         "selector": [
           {
             "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.xltx"
           }
         ],
         "priority": "option"
@@ -76,6 +80,9 @@
         "selector": [
           {
             "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.xltx"
           },
           {
             "filenamePattern": "*.[cC][sS][vV]"
@@ -158,17 +165,17 @@
       "explorer/context": [
         {
           "command": "xlsx-diff.openEditor",
-          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|csv)$/i",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|xltx|csv)$/i",
           "group": "navigation@10"
         },
         {
           "command": "xlsx-diff.compareActiveWith",
-          "when": "resourceScheme == file && resourceExtname == .xlsx",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|xltx)$/i",
           "group": "navigation@10"
         },
         {
           "command": "xlsx-diff.compareTwoFiles",
-          "when": "resourceScheme == file && resourceExtname == .xlsx",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|xltx)$/i",
           "group": "navigation@10"
         },
         {
@@ -185,17 +192,17 @@
       "editor/context": [
         {
           "command": "xlsx-diff.openEditor",
-          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|csv)$/i",
+          "when": "resourceScheme == file && resourceExtname =~ /\\.(xlsx|xltx|csv)$/i",
           "group": "navigation@10"
         },
         {
           "command": "xlsx-diff.compareActiveWith",
-          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "when": "resourceExtname =~ /\\.(xlsx|xltx)$/i && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
           "group": "navigation@10"
         },
         {
           "command": "xlsx-diff.openMerge",
-          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "when": "resourceExtname =~ /\\.(xlsx|xltx)$/i && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
           "group": "navigation@11"
         },
         {
@@ -224,12 +231,12 @@
       "scm/resourceState/context": [
         {
           "command": "xlsx-diff.compareActiveWith",
-          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "when": "resourceExtname =~ /\\.(xlsx|xltx)$/i && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
           "group": "navigation@10"
         },
         {
           "command": "xlsx-diff.openMerge",
-          "when": "resourceExtname == .xlsx && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
+          "when": "resourceExtname =~ /\\.(xlsx|xltx)$/i && (resourceScheme == file || resourceScheme == git || resourceScheme == svn || resourceScheme == svn-tree)",
           "group": "navigation@11"
         },
         {

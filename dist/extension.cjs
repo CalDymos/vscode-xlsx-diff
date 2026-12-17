@@ -173,8 +173,9 @@ var xa,
   ai = C(() => {
     "use strict";
     ((xa = M(require("node:path"), 1)),
-      (db = /^(.+\.xlsx) \(([^()]+)\)$/i),
-      (fb = /^(.+\.xlsx) \(([^()]+)\)\s+(?:↔|⟷)\s+(.+\.xlsx) \(([^()]+)\)$/i));
+      (db = /^(.+\.(?:xlsx|xltx)) \(([^()]+)\)$/i),
+      (fb =
+        /^(.+\.(?:xlsx|xltx)) \(([^()]+)\)\s+(?:↔|⟷)\s+(.+\.(?:xlsx|xltx)) \(([^()]+)\)$/i));
   });
 function Kt(t) {
   return t instanceof Error ? t.message : String(t);
@@ -370,15 +371,15 @@ var kb,
         commands: {
           workbookFilterLabel: "Excel Workbooks",
           openEditorSelectLocalWorkbook:
-            "Select or open a local .xlsx or .csv file first.",
-          compareTwoFilesSelectLeftWorkbook: "Select the left XLSX workbook",
-          compareTwoFilesSelectRightWorkbook: "Select the right XLSX workbook",
+            "Select or open a local .xlsx, .xltx or .csv file first.",
+          compareTwoFilesSelectLeftWorkbook: "Select the left Excel workbook",
+          compareTwoFilesSelectRightWorkbook: "Select the right Excel workbook",
           compareActiveWithOpenWorkbookFirst:
-            'Open an .xlsx file first, or run "Compare Two XLSX Files" from the Command Palette.',
+            'Open an .xlsx or .xltx file first, or run "Compare Two XLSX / XLTX Files" from the Command Palette.',
           compareActiveWithSelectTargetWorkbook:
-            "Select the XLSX workbook to compare against",
+            "Select the Excel workbook to compare against",
           openMergeOpenConflictFirst:
-            'Open or select a conflicted .xlsx SCM resource first, or use "Open Workbook Merge" from the SCM context menu.',
+            'Open or select a conflicted .xlsx or .xltx SCM resource first, or use "Open Workbook Merge" from the SCM context menu.',
           openMergeNotConflict:
             "The selected workbook resource is not recognized as an active Git or SVN conflict.",
         },
@@ -598,17 +599,17 @@ var kb,
         commands: {
           workbookFilterLabel: "Excel \u5DE5\u4F5C\u7C3F",
           openEditorSelectLocalWorkbook:
-            "\u8BF7\u5148\u9009\u62E9\u6216\u6253\u5F00\u4E00\u4E2A\u672C\u5730 .xlsx \u6216 .csv \u6587\u4EF6\u3002",
+            "\u8BF7\u5148\u9009\u62E9\u6216\u6253\u5F00\u4E00\u4E2A\u672C\u5730 .xlsx / .xltx \u6216 .csv \u6587\u4EF6\u3002",
           compareTwoFilesSelectLeftWorkbook:
             "\u9009\u62E9\u5DE6\u4FA7 XLSX \u5DE5\u4F5C\u7C3F",
           compareTwoFilesSelectRightWorkbook:
             "\u9009\u62E9\u53F3\u4FA7 XLSX \u5DE5\u4F5C\u7C3F",
           compareActiveWithOpenWorkbookFirst:
-            "\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A .xlsx \u6587\u4EF6\uFF0C\u6216\u4ECE\u547D\u4EE4\u9762\u677F\u8FD0\u884C\u201C\u6BD4\u8F83\u4E24\u4E2A XLSX \u6587\u4EF6\u201D\u3002",
+            "\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A .xlsx / .xltx \u6587\u4EF6\uFF0C\u6216\u4ECE\u547D\u4EE4\u9762\u677F\u8FD0\u884C\u201C\u6BD4\u8F83\u4E24\u4E2A XLSX / XLTX \u6587\u4EF6\u201D\u3002",
           compareActiveWithSelectTargetWorkbook:
             "\u9009\u62E9\u8981\u4E0E\u5F53\u524D\u6587\u4EF6\u6BD4\u8F83\u7684 XLSX \u5DE5\u4F5C\u7C3F",
           openMergeOpenConflictFirst:
-            "\u8BF7\u5148\u6253\u5F00\u6216\u9009\u62E9\u4E00\u4E2A\u5904\u4E8E\u51B2\u7A81\u72B6\u6001\u7684 .xlsx SCM \u8D44\u6E90\uFF0C\u6216\u4ECE SCM \u53F3\u952E\u83DC\u5355\u8FD0\u884C\u201C\u6253\u5F00\u5DE5\u4F5C\u7C3F\u5408\u5E76\u201D\u3002",
+            "\u8BF7\u5148\u6253\u5F00\u6216\u9009\u62E9\u4E00\u4E2A\u5904\u4E8E\u51B2\u7A81\u72B6\u6001\u7684 .xlsx / .xltx SCM \u8D44\u6E90\uFF0C\u6216\u4ECE SCM \u53F3\u952E\u83DC\u5355\u8FD0\u884C\u201C\u6253\u5F00\u5DE5\u4F5C\u7C3F\u5408\u5E76\u201D\u3002",
           openMergeNotConflict:
             "\u5F53\u524D\u5DE5\u4F5C\u7C3F\u8D44\u6E90\u672A\u88AB\u8BC6\u522B\u4E3A\u6D3B\u52A8\u7684 Git \u6216 SVN \u51B2\u7A81\u3002",
         },
@@ -1099,7 +1100,7 @@ function CD(t, e) {
   return n.startsWith("/") ? n.slice(1) : n;
 }
 function xD(t) {
-  return /^(.+\.xlsx)(?: \([^()]+\))$/i.exec(t)?.[1] ?? t;
+  return /^(.+\.(?:xlsx|xltx))(?: \([^()]+\))$/i.exec(t)?.[1] ?? t;
 }
 function RD(t) {
   if (t) {
@@ -1175,11 +1176,8 @@ function DD(t) {
   if (!e) return;
   let n = xD(CD(e, t)),
     r = RD(e.target),
-    i = r && St.extname(r).toLowerCase() === ".xlsx" ? r : n;
-  if (!(
-    St.extname(n).toLowerCase() !== ".xlsx" &&
-    St.extname(i).toLowerCase() !== ".xlsx"
-  ))
+    i = r && isExcelWorkbookPath(r) ? r : n;
+  if (!(!isExcelWorkbookPath(n) && !isExcelWorkbookPath(i)))
     return {
       provider: "svn-tree",
       uri: t,
@@ -1320,13 +1318,27 @@ function LD(t) {
     ? [e.resourcePath, ...(e.comparisonPaths ?? [])]
     : [t.scheme === "file" ? t.fsPath : decodeURIComponent(t.path)];
 }
+function isExcelWorkbookPath(filePath) {
+  return /\.(xlsx|xltx)$/i.test(filePath);
+}
+function assertSameExcelExtension(sourcePath, destinationPath) {
+  const source = /\.(xlsx|xltx)$/i.exec(sourcePath)?.[1]?.toLowerCase();
+  const destination = /\.(xlsx|xltx)$/i
+    .exec(destinationPath)?.[1]
+    ?.toLowerCase();
+  if (!source || source !== destination) {
+    throw new Error(
+      "Save Excel workbooks with their original .xlsx or .xltx extension. Format conversion is not supported.",
+    );
+  }
+}
 function jt(t) {
   if (!t) return !1;
   let e = Ht(t);
   if (!e && _b(t.scheme)) return !1;
   let n = e?.displayPath ?? e?.resourcePath ?? Ad(t),
     r = n.toLowerCase().endsWith(".git") ? n.slice(0, -4) : n;
-  return ui.extname(r).toLowerCase() === ".xlsx";
+  return isExcelWorkbookPath(r);
 }
 function Te(t) {
   return ui.basename(Ad(t));
@@ -13566,7 +13578,7 @@ function mM(t) {
     /[<>:"/\\|?*\u0000-\u001f]+/g,
     "_",
   );
-  return r.toLowerCase().endsWith(".xlsx") ? r : `${r}.xlsx`;
+  return isExcelWorkbookPath(r) ? r : `${r}.xlsx`;
 }
 async function hM(t, e) {
   if (t.kind === "file-path")
@@ -14421,10 +14433,9 @@ async function Wi(t, e, n, r) {
     await u(t, e, n);
     return;
   }
-  if (Rt(e.path))
-    throw new Error(
-      "Save XLSX files with an .xlsx extension. Format conversion is not supported.",
-    );
+  if (!isExcelWorkbookPath(e.path))
+    throw new Error("Save Excel workbooks with an .xlsx or .xltx extension.");
+  if (isExcelWorkbookPath(t.path)) assertSameExcelExtension(t.path, e.path);
   let i = performance.now(),
     o = t.fsPath === e.fsPath;
   if (
@@ -16590,6 +16601,7 @@ var KC,
         );
       }
       static async saveDocument(e, n, r) {
+        if (n) assertSameExcelExtension(e.getWritableUri().path, n.path);
         let i = r ?? e.getPendingState();
         if (!li(i)) {
           n &&
@@ -17257,8 +17269,10 @@ var KC,
         if (!this.workerSession || !this.workerView)
           throw new Error("Load the comparison before saving");
         let r = this.workerSession;
-        if (n && (n.scheme !== "file" || /\.csv$/i.test(n.path)))
-          throw new Error("Save XLSX files to a local XLSX destination");
+        if (n && (n.scheme !== "file" || !isExcelWorkbookPath(n.path)))
+          throw new Error(
+            "Save Excel files to a local .xlsx or .xltx destination",
+          );
         ((this.saveRefreshPending = !0),
           (this.workerRenderRevision += 1),
           this.activeReloadAbortController?.abort(),
@@ -17600,8 +17614,8 @@ var ZC = {};
 Le(ZC, { XlsxDiffUriHandler: () => rh });
 async function GC(t, e) {
   let n = yu.resolve(t);
-  if (yu.extname(n).toLowerCase() !== ".xlsx")
-    throw new Error(`${e} must point to an .xlsx file.`);
+  if (!isExcelWorkbookPath(n))
+    throw new Error(`${e} must point to an .xlsx or .xltx file.`);
   return (await JC.access(n), vu.Uri.file(n));
 }
 var JC,
@@ -18228,6 +18242,8 @@ var tn,
           this.releaseHistorySource());
       }
       async saveTo(e, n) {
+        if (isExcelWorkbookPath(this.uri.path))
+          assertSameExcelExtension(this.uri.path, e.path);
         if (
           !n &&
           e.toString() === this.uri.toString() &&
@@ -22582,7 +22598,7 @@ var dt,
   });
 function _F() {
   let { commands: t } = j();
-  return { [t.workbookFilterLabel]: ["xlsx"] };
+  return { [t.workbookFilterLabel]: ["xlsx", "xltx"] };
 }
 function zF(t) {
   if (t instanceof rt.TabInputText) return t.uri;
@@ -22781,7 +22797,7 @@ function tL(t) {
   }
 }
 function Ih(t) {
-  return TR(t.uri).endsWith(".xlsx") && tL(t.status);
+  return isExcelWorkbookPath(TR(t.uri)) && tL(t.status);
 }
 function nL(t) {
   if (t.scheme === "file") return t.fsPath;
@@ -22939,7 +22955,9 @@ function uL(t, e) {
     .some((o) => $R(o) === r);
 }
 function cL(t) {
-  return t.resourceUri.scheme === "file" && sL(t.resourceUri).endsWith(".xlsx");
+  return (
+    t.resourceUri.scheme === "file" && isExcelWorkbookPath(sL(t.resourceUri))
+  );
 }
 function dL(t) {
   return {
@@ -23475,7 +23493,7 @@ function Qu(t) {
   return process.platform === "win32" ? e.toLowerCase() : e;
 }
 function RL(t) {
-  return ec(t.uri).endsWith(".xlsx");
+  return isExcelWorkbookPath(ec(t.uri));
 }
 function nE(t) {
   return [
@@ -24063,7 +24081,10 @@ function $L(t) {
   return e;
 }
 function UL(t, e) {
-  if (e.resourceUri.scheme === "file" && nc(e.resourceUri).endsWith(".xlsx")) {
+  if (
+    e.resourceUri.scheme === "file" &&
+    isExcelWorkbookPath(nc(e.resourceUri))
+  ) {
     if (t === "remoteChanges")
       switch (e.type) {
         case "modified":
@@ -24092,13 +24113,13 @@ function Ls(t, e) {
   !e || !OL(e) || t.some((n) => n.toString() === e.toString()) || t.push(e);
 }
 function OL(t) {
-  if (t.scheme === "file") return nc(t).endsWith(".xlsx");
+  if (t.scheme === "file") return isExcelWorkbookPath(nc(t));
   let e = zh(t);
   return (
     t.scheme === "svn" &&
     e?.action === "SHOW" &&
     typeof e.fsPath == "string" &&
-    Qi.extname(e.fsPath).toLowerCase() === ".xlsx"
+    isExcelWorkbookPath(e.fsPath)
   );
 }
 function BL(t) {
@@ -31521,7 +31542,7 @@ Tn();
 ai();
 function ZL(t) {
   let e = t.toLowerCase().endsWith(".git") ? t.slice(0, -4) : t;
-  return RE.extname(e).toLowerCase() === ".xlsx";
+  return isExcelWorkbookPath(e);
 }
 function QL(t) {
   return t.scheme === "file" ? t.fsPath : decodeURIComponent(t.path);

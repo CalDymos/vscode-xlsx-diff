@@ -151,15 +151,15 @@ var _c,
         commands: {
           workbookFilterLabel: "Excel Workbooks",
           openEditorSelectLocalWorkbook:
-            "Select or open a local .xlsx or .csv file first.",
-          compareTwoFilesSelectLeftWorkbook: "Select the left XLSX workbook",
-          compareTwoFilesSelectRightWorkbook: "Select the right XLSX workbook",
+            "Select or open a local .xlsx, .xltx or .csv file first.",
+          compareTwoFilesSelectLeftWorkbook: "Select the left Excel workbook",
+          compareTwoFilesSelectRightWorkbook: "Select the right Excel workbook",
           compareActiveWithOpenWorkbookFirst:
-            'Open an .xlsx file first, or run "Compare Two XLSX Files" from the Command Palette.',
+            'Open an .xlsx or .xltx file first, or run "Compare Two XLSX / XLTX Files" from the Command Palette.',
           compareActiveWithSelectTargetWorkbook:
-            "Select the XLSX workbook to compare against",
+            "Select the Excel workbook to compare against",
           openMergeOpenConflictFirst:
-            'Open or select a conflicted .xlsx SCM resource first, or use "Open Workbook Merge" from the SCM context menu.',
+            'Open or select a conflicted .xlsx or .xltx SCM resource first, or use "Open Workbook Merge" from the SCM context menu.',
           openMergeNotConflict:
             "The selected workbook resource is not recognized as an active Git or SVN conflict.",
         },
@@ -379,17 +379,17 @@ var _c,
         commands: {
           workbookFilterLabel: "Excel \u5DE5\u4F5C\u7C3F",
           openEditorSelectLocalWorkbook:
-            "\u8BF7\u5148\u9009\u62E9\u6216\u6253\u5F00\u4E00\u4E2A\u672C\u5730 .xlsx \u6216 .csv \u6587\u4EF6\u3002",
+            "\u8BF7\u5148\u9009\u62E9\u6216\u6253\u5F00\u4E00\u4E2A\u672C\u5730 .xlsx / .xltx \u6216 .csv \u6587\u4EF6\u3002",
           compareTwoFilesSelectLeftWorkbook:
             "\u9009\u62E9\u5DE6\u4FA7 XLSX \u5DE5\u4F5C\u7C3F",
           compareTwoFilesSelectRightWorkbook:
             "\u9009\u62E9\u53F3\u4FA7 XLSX \u5DE5\u4F5C\u7C3F",
           compareActiveWithOpenWorkbookFirst:
-            "\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A .xlsx \u6587\u4EF6\uFF0C\u6216\u4ECE\u547D\u4EE4\u9762\u677F\u8FD0\u884C\u201C\u6BD4\u8F83\u4E24\u4E2A XLSX \u6587\u4EF6\u201D\u3002",
+            "\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A .xlsx / .xltx \u6587\u4EF6\uFF0C\u6216\u4ECE\u547D\u4EE4\u9762\u677F\u8FD0\u884C\u201C\u6BD4\u8F83\u4E24\u4E2A XLSX / XLTX \u6587\u4EF6\u201D\u3002",
           compareActiveWithSelectTargetWorkbook:
             "\u9009\u62E9\u8981\u4E0E\u5F53\u524D\u6587\u4EF6\u6BD4\u8F83\u7684 XLSX \u5DE5\u4F5C\u7C3F",
           openMergeOpenConflictFirst:
-            "\u8BF7\u5148\u6253\u5F00\u6216\u9009\u62E9\u4E00\u4E2A\u5904\u4E8E\u51B2\u7A81\u72B6\u6001\u7684 .xlsx SCM \u8D44\u6E90\uFF0C\u6216\u4ECE SCM \u53F3\u952E\u83DC\u5355\u8FD0\u884C\u201C\u6253\u5F00\u5DE5\u4F5C\u7C3F\u5408\u5E76\u201D\u3002",
+            "\u8BF7\u5148\u6253\u5F00\u6216\u9009\u62E9\u4E00\u4E2A\u5904\u4E8E\u51B2\u7A81\u72B6\u6001\u7684 .xlsx / .xltx SCM \u8D44\u6E90\uFF0C\u6216\u4ECE SCM \u53F3\u952E\u83DC\u5355\u8FD0\u884C\u201C\u6253\u5F00\u5DE5\u4F5C\u7C3F\u5408\u5E76\u201D\u3002",
           openMergeNotConflict:
             "\u5F53\u524D\u5DE5\u4F5C\u7C3F\u8D44\u6E90\u672A\u88AB\u8BC6\u522B\u4E3A\u6D3B\u52A8\u7684 Git \u6216 SVN \u51B2\u7A81\u3002",
         },
@@ -863,7 +863,7 @@ function $b(e, t) {
   return n.startsWith("/") ? n.slice(1) : n;
 }
 function Xb(e) {
-  return /^(.+\.xlsx)(?: \([^()]+\))$/i.exec(e)?.[1] ?? e;
+  return /^(.+\.(?:xlsx|xltx))(?: \([^()]+\))$/i.exec(e)?.[1] ?? e;
 }
 function Vb(e) {
   if (e) {
@@ -939,11 +939,8 @@ function Ub(e) {
   if (!t) return;
   let n = Xb($b(t, e)),
     r = Vb(t.target),
-    o = r && Ee.extname(r).toLowerCase() === ".xlsx" ? r : n;
-  if (!(
-    Ee.extname(n).toLowerCase() !== ".xlsx" &&
-    Ee.extname(o).toLowerCase() !== ".xlsx"
-  ))
+    o = r && /\.(xlsx|xltx)$/i.test(r) ? r : n;
+  if (!(!/\.(xlsx|xltx)$/i.test(n) && !/\.(xlsx|xltx)$/i.test(o)))
     return {
       provider: "svn-tree",
       uri: e,
@@ -14847,6 +14844,14 @@ var po = class {
       if ((l[u] || n.destinations[u]) && !t.sources[u].writable)
         throw new de("Cannot save edits to a read-only workbook");
       let c = n.destinations[u];
+      if (c) {
+        const source = (0, Le.extname)(t.sources[u].path).toLowerCase();
+        const destination = (0, Le.extname)(c).toLowerCase();
+        if (![".xlsx", ".xltx"].includes(source) || source !== destination)
+          throw new de(
+            "Save Excel workbooks with their original .xlsx or .xltx extension. Format conversion is not supported.",
+          );
+      }
       if (c && !rn(c, t.sources[u].path) && rn(c, t.sources[1 - u].path))
         throw new de(
           "Save As cannot replace the other comparison source. Choose another destination.",
@@ -14871,7 +14876,7 @@ var po = class {
           (0, Le.join)((0, Le.dirname)(f), ".xlsx-diff-save-"),
         );
         try {
-          let h = (0, Le.join)(m, "workbook.xlsx");
+          let h = (0, Le.join)(m, `workbook${(0, Le.extname)(f)}`);
           if (l[u]) {
             let g = d ? await Ce.open(c.path) : t.workbooks[u];
             (kc(g, i[u]), await g.save(h));
