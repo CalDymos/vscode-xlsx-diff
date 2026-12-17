@@ -9,6 +9,7 @@ const manifest = JSON.parse(
 );
 const code = [
   manifest.main,
+  "dist/defined-names-diff.cjs",
   "dist/workers/diff-load-worker.cjs",
   "dist/workers/diff-session-worker.cjs",
   "media/editor-panel.js",

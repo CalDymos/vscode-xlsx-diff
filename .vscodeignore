@@ -6,6 +6,7 @@ node_modules/**
 package-lock.json
 legacy-build/**
 scripts/check.mjs
+scripts/test-defined-names.mjs
 ENTWICKLUNG.md
 *.vsix
 **/*.map

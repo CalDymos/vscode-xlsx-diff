@@ -14655,6 +14655,12 @@ function Qf(e, t, n = {}) {
     leftFile: jf(e.left),
     rightFile: jf(e.right),
     definedNamesChanged: e.definedNamesChanged,
+    definedNameChanges: e.definedNamesChanged
+      ? require("../defined-names-diff.cjs").compareDefinedNames(
+          e.left.definedNames,
+          e.right.definedNames,
+        )
+      : [],
     sheets: r.map((s) => wS(s, o?.key ?? null)),
     activeSheet: o && i ? Ss(i, n.activeSheetDataRequest ?? kS(o)) : null,
   };

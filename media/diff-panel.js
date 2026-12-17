@@ -1110,6 +1110,7 @@
         leftFile: null,
         rightFile: null,
         definedNamesChanged: !1,
+        definedNameChanges: [],
         sheets: [],
         activeSheet: null,
         debugStats: null,
@@ -1195,6 +1196,7 @@
         leftFile: e.leftFile,
         rightFile: e.rightFile,
         definedNamesChanged: e.definedNamesChanged,
+        definedNameChanges: e.definedNameChanges ?? [],
         sheets: e.sheets,
         activeSheet: xr(e.activeSheet),
         debugStats: e.debugStats ?? null,
@@ -1227,6 +1229,9 @@
               ...(t.rightFile !== void 0 ? { rightFile: t.rightFile } : null),
               ...(t.definedNamesChanged !== void 0
                 ? { definedNamesChanged: t.definedNamesChanged }
+                : null),
+              ...(t.definedNameChanges !== void 0
+                ? { definedNameChanges: t.definedNameChanges }
                 : null),
               ...(t.sheets !== void 0 ? { sheets: t.sheets } : null),
               ...(t.debugStats !== void 0
@@ -2651,6 +2656,16 @@
       close: e?.close ?? ge.close,
       currentDiff: e?.currentDiff ?? "Current Diff",
       definedNames: e?.definedNames ?? "Defined Names",
+      definedNameStatus: e?.definedNameStatus ?? "Change",
+      definedNameName: e?.definedNameName ?? "Name",
+      definedNameScope: e?.definedNameScope ?? "Scope",
+      definedNameWorkbook: e?.definedNameWorkbook ?? "Workbook",
+      definedNameLeft: e?.definedNameLeft ?? "Left",
+      definedNameRight: e?.definedNameRight ?? "Right",
+      definedNameAdded: e?.definedNameAdded ?? "Added",
+      definedNameRemoved: e?.definedNameRemoved ?? "Removed",
+      definedNameVisible: e?.definedNameVisible ?? "Visible",
+      definedNameHidden: e?.definedNameHidden ?? "Hidden",
       diffCells: e?.diffCells ?? "Diff Cells",
       diffRows: e?.diffRows ?? "Diff Rows",
       diffs: e?.diffs ?? "Diffs",
@@ -3109,6 +3124,89 @@
     const s = new Set(e.loadedRows);
     return t.every((a) => s.has(a));
   }
+  // Native elements, textContent and the existing reactive render effect:
+  // workbook formulas and defined-name strings must never be treated as HTML.
+  function renderDefinedNamesPanel(changes, strings) {
+    const details = document.createElement("details");
+    details.className = "diff-definedNames";
+    details.dataset.role = "diff-defined-names";
+    details.open = true;
+
+    const summary = document.createElement("summary");
+    const title = document.createElement("span");
+    title.textContent = strings.definedNames;
+    const count = document.createElement("span");
+    count.className = "diff-definedNames__count";
+    summary.append(title, count);
+
+    const scroll = document.createElement("div");
+    scroll.className = "diff-definedNames__scroll";
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", strings.definedNames);
+    const table = document.createElement("table");
+    table.setAttribute("aria-label", strings.definedNames);
+    const head = table.createTHead().insertRow();
+    for (const label of [
+      strings.definedNameStatus,
+      strings.definedNameName,
+      strings.definedNameScope,
+      strings.definedNameLeft,
+      strings.definedNameRight,
+    ]) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      head.append(cell);
+    }
+    const body = table.createTBody();
+    scroll.append(table);
+    details.append(summary, scroll);
+
+    const labels = {
+      added: strings.definedNameAdded,
+      removed: strings.definedNameRemoved,
+      modified: strings.modified,
+    };
+    function sideCell(row, entry, tone) {
+      const cell = row.insertCell();
+      if (!entry) {
+        cell.className = "diff-definedNames__missing";
+        cell.textContent = strings.none;
+        return;
+      }
+      if (tone) cell.classList.add(`diff-definedNames__value--${tone}`);
+      const value = document.createElement("code");
+      value.textContent = entry.value || strings.emptyValue;
+      const visibility = document.createElement("span");
+      visibility.className = "diff-definedNames__visibility";
+      visibility.textContent = entry.hidden
+        ? strings.definedNameHidden
+        : strings.definedNameVisible;
+      cell.append(value, visibility);
+    }
+    U(() => {
+      const items = changes();
+      count.textContent = String(items.length);
+      const fragment = document.createDocumentFragment();
+      for (const item of items) {
+        const row = document.createElement("tr");
+        row.dataset.kind = item.kind;
+        const status = row.insertCell();
+        status.className = `diff-definedNames__status diff-definedNames__status--${item.kind}`;
+        status.textContent = labels[item.kind] ?? item.kind;
+        row.insertCell().textContent = item.name;
+        row.insertCell().textContent =
+          item.scope ?? strings.definedNameWorkbook;
+        sideCell(row, item.left, item.kind === "added" ? null : "removed");
+        sideCell(row, item.right, item.kind === "removed" ? null : "added");
+        fragment.append(row);
+      }
+      body.replaceChildren(fragment);
+    });
+    return details;
+  }
+
   function Yu() {
     let e,
       t,
@@ -3185,6 +3283,7 @@
       [uo, co] = z(null),
       x = Vu(),
       X = () => $().document.comparison,
+      definedNameChanges = S(() => X().definedNameChanges),
       O = () => X().activeSheet,
       tl = S(() => new Map((O()?.rows ?? []).map((o) => [o.rowNumber, o]))),
       nl = S(
@@ -3333,6 +3432,11 @@
             (d.preventDefault(), Jo());
             return;
           }
+          if (
+            d.target instanceof Element &&
+            d.target.closest(".diff-definedNames")
+          )
+            return;
           if (!Xi(d.target)) {
             if (!d.altKey && w) {
               if (C === "z" && !d.shiftKey) {
@@ -5446,6 +5550,18 @@
               },
             }),
             d,
+          ),
+          p(
+            o,
+            P(ue, {
+              get when() {
+                return definedNameChanges().length > 0;
+              },
+              get children() {
+                return renderDefinedNamesPanel(definedNameChanges, x);
+              },
+            }),
+            me,
           ),
           (w.$$click = () => El(-1)),
           (R.$$click = () => El(1)),

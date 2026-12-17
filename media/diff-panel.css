@@ -1320,3 +1320,116 @@ select {
     justify-content: flex-start;
   }
 }
+
+/* Workbook-level changes; independent of the selected sheet and row filter. */
+.diff-definedNames {
+  flex: 0 0 auto;
+  min-width: 0;
+  background: var(--vscode-editor-background);
+  border-bottom: 1px solid var(--diff-header-border);
+}
+
+.diff-definedNames > summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  background: var(--diff-toolbar-bg);
+  font-weight: 600;
+  user-select: none;
+}
+
+.diff-definedNames > summary:focus-visible,
+.diff-definedNames__scroll:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.diff-definedNames__count {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  font-weight: normal;
+}
+
+.diff-definedNames__scroll {
+  overflow: auto;
+  max-height: min(32vh, 300px);
+  padding: 0 12px 8px;
+}
+
+.diff-definedNames table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.diff-definedNames th,
+.diff-definedNames td {
+  border: 1px solid var(--diff-header-border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.diff-definedNames th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--diff-header-bg);
+  font-weight: 600;
+}
+
+.diff-definedNames th:first-child {
+  width: 88px;
+}
+.diff-definedNames th:nth-child(2) {
+  width: 17%;
+}
+.diff-definedNames th:nth-child(3) {
+  width: 16%;
+}
+
+.diff-definedNames__status {
+  font-weight: 600;
+}
+.diff-definedNames__status--added {
+  color: var(--vscode-gitDecoration-addedResourceForeground, #2ea043);
+}
+.diff-definedNames__status--removed {
+  color: var(--vscode-gitDecoration-deletedResourceForeground, #f14c4c);
+}
+.diff-definedNames__status--modified {
+  color: var(
+    --vscode-gitDecoration-modifiedResourceForeground,
+    var(--vscode-editorWarning-foreground)
+  );
+}
+
+.diff-definedNames__value--added {
+  background: color-mix(in srgb, #2ea043 20%, var(--vscode-editor-background));
+}
+
+.diff-definedNames__value--removed {
+  background: color-mix(in srgb, #f14c4c 20%, var(--vscode-editor-background));
+}
+
+.diff-definedNames__missing,
+.diff-definedNames__visibility {
+  color: var(--diff-subtle-text);
+}
+
+.diff-definedNames__visibility {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9em;
+}
+
+.diff-definedNames code {
+  font-family: var(--vscode-editor-font-family, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

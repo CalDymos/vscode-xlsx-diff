@@ -9,6 +9,7 @@ A VS Code extension for visually comparing and editing `.xlsx` workbooks — dir
 
 ## Features
 
+- **Defined names diff** — see added, removed and modified workbook- or sheet-scoped names, including formula/reference and visibility changes, in a read-only panel above the workbook comparison.
 - **Side-by-side spreadsheet diff** — compare left and right workbooks in a clean table layout with colour-coded modified, added, and removed cells.
 - **Single-file XLSX / CSV editor** — open local `.xlsx` workbooks and `.csv` tables directly in VS Code, edit values inline, paste tab-separated data, and save changes back to disk.
 - **Paired YAML tables** — edit and compare matching `*_struct.yaml` / `*_data.yaml` files as one virtual table, including Git and SVN snapshots.
